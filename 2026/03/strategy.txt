@@ -1,0 +1,11 @@
+Load data:
+* read the entire grid into a grid structore for fast lookup to know if there's a # at x,y
+* store the list of known #'s in a list of rows, each row containing a list of column indices containing a #
+* count = 0
+
+Logic:
+for each row r:
+  for each col c1 in known cols with #:
+    for each col c2 in known cols with #, where c2 > c1:
+      if grid[r + c2 - c1, c1] AND grid[r + c2 - c1, c2] both contain #, count++
+  
